@@ -15,11 +15,16 @@ document.documentElement.classList.add('js');
 tailwind.config={theme:{extend:{colors:{alb:'#FAF8F6',char:'#161311',copper:{DEFAULT:'#B87333',light:'#C87D4B',dark:'#8C5220'},ardoise:'#1F2937'},fontFamily:{serif:['"Cormorant Garamond"','Georgia','serif'],sans:['"Plus Jakarta Sans"','system-ui','sans-serif'],ar:['"Noto Naskh Arabic"','"Segoe UI"','serif']}}}};
 </script>
 <style>
-html{scroll-behavior:smooth;scroll-padding-top:5rem}
+html{scroll-behavior:smooth}
 body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#FAF8F6;color:#1F2937}
 .js .rv{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s ease}
 .js .rv.in{opacity:1;transform:none}
 .fb{background:linear-gradient(135deg,#2a2320,#8C5220)}
+#hdr{text-shadow:0 1px 10px rgba(0,0,0,.45)}
+.mk-h{filter:drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff) drop-shadow(0 2px 10px rgba(0,0,0,.35))}
+.hs-i{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1);transition:opacity 1.6s ease,transform 8s linear}
+.hs-i.on{opacity:1;transform:scale(1.07)}
+@media (prefers-reduced-motion:reduce){.hs-i{transition:opacity 1.6s ease}.hs-i.on{transform:none}}
 .mk{filter:drop-shadow(0 1px 1.5px rgba(50,30,10,.5))}
 .zoom img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .zoom:hover img{transform:scale(1.07)}
@@ -37,34 +42,33 @@ body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#FAF8F6;col
 </head>
 <body class="antialiased">
 
-<svg width="0" height="0" class="absolute" aria-hidden="true"><symbol id="w" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol><symbol id="lg" viewBox="60 60 594 842"><polygon points="357,70 89,338 625,338" fill="#002FA7"/><polygon points="72,350 642,350 630,420 84,420" fill="#FFFFFF"/><rect x="112" y="428" width="80" height="262" fill="#FFFFFF"/><rect x="245" y="428" width="224" height="152" fill="#FFFFFF"/><rect x="522" y="428" width="80" height="262" fill="#FFFFFF"/><polygon points="357,465 492,600 357,735 222,600" fill="#002FA7"/><polygon points="217,605 352,740 217,875 82,740" fill="#002FA7"/><polygon points="497,605 632,740 497,875 362,740" fill="#002FA7"/><polygon points="357,752 427,822 357,892 287,822" fill="#002FA7"/></symbol></svg>
+<svg width="0" height="0" class="absolute" aria-hidden="true"><symbol id="w" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol><symbol id="fb" viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 22v-8.5h2.9l.5-3.4h-3.4V8c0-1 .3-1.7 1.8-1.7H17V3.3C16.7 3.2 15.7 3.1 14.6 3.1c-2.6 0-4.3 1.6-4.3 4.4v2.6H7.5v3.4h2.8V22h3.2Z"/></symbol><symbol id="ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></symbol><symbol id="lg" viewBox="9 10 100 138"><polygon points="31,68.6 40.4,68.6 40.4,112 31,112" fill="#000" fill-opacity="0.5"/><polygon points="78,68.6 87,68.6 87,112 78,112" fill="#000" fill-opacity="0.5"/><polygon points="18.7,68.6 99.4,68.6 99.4,72.5 18.7,72.5" fill="#000" fill-opacity="0.35"/><polygon points="16.2,60 104.4,60 101.5,70.6 19.1,70.6" fill="#B4AEA5"/><polygon points="20.3,73.5 32.6,73.5 32.6,119 20.3,119" fill="#B4AEA5"/><polygon points="42,73.4 79.6,73.4 79.6,102 42,102" fill="#B4AEA5"/><polygon points="88.6,73.5 101,73.5 101,119 88.6,119" fill="#B4AEA5"/><polygon points="14.6,58 102.8,58 99.9,68.6 17.5,68.6" fill="#FFFFFF"/><polygon points="18.7,71.5 31,71.5 31,117 18.7,117" fill="#FFFFFF"/><polygon points="40.4,71.4 78,71.4 78,100 40.4,100" fill="#FFFFFF"/><polygon points="87,71.5 99.4,71.5 99.4,117 87,117" fill="#FFFFFF"/><polygon points="58.7,15.3 99.3,56.8 18.1,56.8" fill="#00123D"/><polygon points="59.5,77 82.7,100.5 58.6,124.3 35.4,100.8" fill="#00123D"/><polygon points="34.1,100.2 57.2,123.7 33.6,146.8 10.5,123.3" fill="#00123D"/><polygon points="83.9,100 107.3,123.4 83.9,146.8 60.5,123.4" fill="#00123D"/><polygon points="59.6,122.7 71.3,136.1 58.8,146.9 47.2,133.5" fill="#00123D"/><polygon points="58.7,13.9 99.3,55.4 18.1,55.4" fill="#002FA7"/><polygon points="58.8,76.8 81.3,99.5 58.1,122.5 35.6,99.8" fill="#002FA7"/><polygon points="33.5,100 55.8,122.7 33,145 10.7,122.3" fill="#002FA7"/><polygon points="83.3,99.8 105.9,122.4 83.3,145 60.7,122.4" fill="#002FA7"/><polygon points="59,122.5 69.9,135.1 58.2,145.1 47.5,132.5" fill="#002FA7"/></symbol></svg>
 
 <!-- NAVBAR -->
-<header class="fixed top-0 inset-x-0 z-50 bg-char/75 backdrop-blur-xl border-b border-white/10">
-  <div class="max-w-7xl mx-auto px-5 h-[72px] flex items-center justify-between">
-    <a href="#accueil" class="flex items-center gap-3 leading-none" aria-label="Palais Ceramic - By 2B2M Ceramic &amp; Design, accueil">
-      <span class="shrink-0 bg-[#D2BEA0] px-2 py-1.5"><svg class="mk h-10 w-7" aria-hidden="true"><use href="#lg"/></svg></span>
+<header id="hdr" class="absolute top-0 inset-x-0 z-50">
+  <div class="relative max-w-7xl mx-auto px-5 pt-5 sm:pt-7 flex flex-col items-center">
+    <a href="#accueil" class="flex items-center gap-3 sm:gap-5 leading-none" aria-label="Palais Ceramic - By 2B2M Ceramic &amp; Design, accueil">
+      <svg class="mk-h h-12 w-[34px] sm:h-[72px] sm:w-[51px] shrink-0" aria-hidden="true"><use href="#lg"/></svg>
       <span class="block">
-        <span class="block font-serif text-[17px] sm:text-[22px] tracking-[.14em] sm:tracking-[.18em] text-alb">PALAIS CERAMIC</span>
-        <span lang="ar" class="block font-ar text-alb/90 text-[14px] sm:text-[17px] leading-tight mt-0.5">قصر السيراميك</span>
-        <span class="block text-[9px] sm:text-[10px] tracking-[.1em] sm:tracking-[.14em] text-copper mt-1">By 2B2M CERAMIC &amp; DESIGN</span>
+        <span class="block font-serif text-xl sm:text-[34px] tracking-[.14em] sm:tracking-[.16em] text-white">PALAIS CERAMIC</span>
+        <span lang="ar" class="block font-ar text-white/90 text-[15px] sm:text-[22px] leading-tight mt-0.5">قصر السيراميك</span>
+        <span class="block text-[8px] sm:text-[11px] tracking-[.12em] sm:tracking-[.2em] text-copper-light mt-1.5">By 2B2M CERAMIC &amp; DESIGN</span>
       </span>
     </a>
-    <nav class="hidden lg:flex items-center gap-8 text-sm text-alb/80" aria-label="Navigation principale">
+    <button id="burger" class="lg:hidden absolute right-3 top-4 sm:top-6 text-white p-2" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mnav">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+    </button>
+    <nav class="hidden lg:flex items-center justify-center gap-9 text-sm text-white/90 mt-6" aria-label="Navigation principale">
       <a href="#accueil" class="hover:text-copper-light transition">Accueil</a>
       <a href="#univers" class="hover:text-copper-light transition">Nos Univers</a>
       <a href="#catalogue" class="hover:text-copper-light transition">Catalogue</a>
       <a href="#realisations" class="hover:text-copper-light transition">Réalisations</a>
       <a href="#contact" class="hover:text-copper-light transition">Showroom &amp; Contact</a>
+      <span class="w-px h-4 bg-white/30" aria-hidden="true"></span>
+      <a data-wa="Bonjour Palais Ceramic - By 2B2M Ceramic &amp; Design, je souhaite obtenir un devis." class="btn btn-o !py-2 !px-4 !text-[13px]"><svg class="w-4 h-4"><use href="#w"/></svg>Devis WhatsApp</a>
     </nav>
-    <div class="flex items-center gap-3">
-      <a data-wa="Bonjour Palais Ceramic - By 2B2M Ceramic &amp; Design, je souhaite obtenir un devis." class="btn btn-g !py-2.5 !px-5 hidden sm:inline-flex"><svg class="w-4 h-4"><use href="#w"/></svg>Devis WhatsApp</a>
-      <button id="burger" class="lg:hidden text-alb p-2" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mnav">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
-      </button>
-    </div>
   </div>
-  <nav id="mnav" class="hidden lg:hidden border-t border-white/10 px-5 py-4 text-alb bg-char/95" aria-label="Menu mobile">
+  <nav id="mnav" class="hidden lg:hidden px-5 py-4 text-alb bg-char/55 backdrop-blur-md" aria-label="Menu mobile">
     <a href="#accueil" class="block py-2.5">Accueil</a>
     <a href="#univers" class="block py-2.5">Nos Univers</a>
     <a href="#catalogue" class="block py-2.5">Catalogue</a>
@@ -76,25 +80,37 @@ body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#FAF8F6;col
 
 <main>
 <!-- HERO -->
-<section id="accueil" class="fb relative min-h-[100svh] flex flex-col justify-end text-alb overflow-hidden">
-  <img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=1920&q=75" alt="Salle de bain haut de gamme : carrelage, vasque et miroir design" class="absolute inset-0 w-full h-full object-cover" fetchpriority="high">
-  <div class="absolute inset-0 bg-gradient-to-b from-char/70 via-char/45 to-char/90"></div>
-  <div class="relative max-w-7xl mx-auto px-5 pt-36 pb-14 w-full">
-    <span class="inline-block border border-copper/60 text-copper text-xs tracking-widest px-4 py-2 rounded-full backdrop-blur-sm">Showroom Fès • Livraison Nationale</span>
-    <h1 class="font-serif text-5xl sm:text-6xl lg:text-[5.5rem] leading-[1.03] mt-7 max-w-5xl">L'Art du Carrelage, du Sanitaire &amp; de la Salle de Bain d'Exception.</h1>
-    <p class="mt-7 max-w-2xl text-lg text-alb/80 leading-relaxed">Carrelage, sanitaire, vasques, miroirs LED, robinetterie et accessoires, choisis avec vous et livrés avec soin pour vos villas, appartements, hôtels et projets commerciaux.</p>
-    <div class="mt-10 flex flex-wrap gap-4">
-      <a href="#catalogue" class="btn btn-g">Explorer le Catalogue</a>
-      <a data-wa="Bonjour Palais Ceramic - By 2B2M Ceramic &amp; Design, je souhaite un devis gratuit pour mon projet." class="btn btn-o"><svg class="w-4 h-4"><use href="#w"/></svg>Demander un Devis Gratuit</a>
+<section id="accueil" class="fb relative min-h-[100svh] flex flex-col text-alb overflow-hidden">
+  <!-- Photos du diaporama : voir HERO_SLIDES dans le script -->
+  <div id="hs" class="absolute inset-0" aria-hidden="true"></div>
+  <div class="absolute inset-0 bg-gradient-to-b from-char/35 via-char/40 to-char/85"></div>
+  <div class="absolute inset-0 bg-char/15"></div>
+  <div class="relative flex-1 flex items-center w-full max-w-7xl mx-auto px-5 pt-32 lg:pt-56 pb-16">
+    <div class="max-w-4xl mx-auto text-center">
+      <span class="inline-block border border-copper/60 text-copper-light text-xs tracking-widest px-4 py-2 rounded-full backdrop-blur-sm">Showroom Fès • Livraison Nationale</span>
+      <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl leading-[1.04] mt-8">L'Art du Carrelage, du Sanitaire &amp; de la Salle de Bain d'Exception.</h1>
+      <div class="w-16 h-px bg-copper mt-9 mx-auto"></div>
+      <p class="mt-7 max-w-xl mx-auto text-lg text-white/85 leading-relaxed">Carrelage, sanitaire, vasques, miroirs LED, robinetterie et accessoires, choisis avec vous pour vos villas, appartements, hôtels et projets commerciaux.</p>
+      <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+        <a href="#catalogue" class="btn btn-g">Explorer le Catalogue</a>
+        <a data-wa="Bonjour Palais Ceramic - By 2B2M Ceramic &amp; Design, je souhaite un devis gratuit pour mon projet." class="btn btn-o"><svg class="w-4 h-4"><use href="#w"/></svg>Demander un Devis Gratuit</a>
+      </div>
     </div>
   </div>
-  <div class="relative border-t border-white/15 bg-char/60 backdrop-blur">
-    <ul class="max-w-7xl mx-auto px-5 py-5 grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-3 text-sm text-alb/85">
-      <li><span class="text-copper">◆</span> Matériaux Importés &amp; Locaux</li>
-      <li><span class="text-copper">◆</span> Conseil Déco Personnalisé</li>
-      <li><span class="text-copper">◆</span> Livraison Rapide</li>
-      <li><span class="text-copper">◆</span> Qualité Garantie</li>
-    </ul>
+  <div class="relative border-t border-white/20">
+    <div class="max-w-7xl mx-auto px-5 py-5 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+      <ul class="grid grid-cols-2 lg:flex gap-x-8 gap-y-3 text-sm text-white/85">
+        <li><span class="text-copper-light">◆</span> Matériaux Importés &amp; Locaux</li>
+        <li><span class="text-copper-light">◆</span> Conseil Déco Personnalisé</li>
+        <li><span class="text-copper-light">◆</span> Livraison Rapide</li>
+        <li><span class="text-copper-light">◆</span> Qualité Garantie</li>
+      </ul>
+      <div class="flex items-center gap-4">
+        <div id="hdots" class="flex gap-2"></div>
+        <button id="hp" class="w-10 h-10 border border-white/35 hover:border-copper-light hover:text-copper-light transition grid place-items-center" aria-label="Image précédente"><svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button id="hn" class="w-10 h-10 border border-white/35 hover:border-copper-light hover:text-copper-light transition grid place-items-center" aria-label="Image suivante"><svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -148,7 +164,7 @@ body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#FAF8F6;col
       </div>
     </div>
     <div class="lg:col-span-3 grid sm:grid-cols-2 gap-x-10 gap-y-12 content-start">
-      <div class="rv border-l border-copper pl-6"><h3 class="font-serif text-2xl">Une adresse de référence à Fès</h3><p class="mt-3 text-alb/65 leading-relaxed">Au 57 Rue Mohamed Benjelloun, nous sélectionnons chaque matériau avec l'œil du métier.</p></div>
+      <div class="rv border-l border-copper pl-6"><h3 class="font-serif text-2xl">Une adresse de référence à Fès</h3><p class="mt-3 text-alb/65 leading-relaxed">Au Riad Yassamin, nous sélectionnons chaque matériau avec l'œil du métier.</p></div>
       <div class="rv border-l border-copper pl-6" style="transition-delay:.1s"><h3 class="font-serif text-2xl">Un choix immense en showroom</h3><p class="mt-3 text-alb/65 leading-relaxed">Carrelage, sanitaire et équipements à voir, toucher et comparer sur place avant de décider.</p></div>
       <div class="rv border-l border-copper pl-6" style="transition-delay:.2s"><h3 class="font-serif text-2xl">Particuliers et architectes</h3><p class="mt-3 text-alb/65 leading-relaxed">Un conseil personnalisé, du choix des matériaux jusqu'au devis, pour un logement comme pour un projet professionnel.</p></div>
       <div class="rv border-l border-copper pl-6" style="transition-delay:.3s"><h3 class="font-serif text-2xl">Qualité garantie</h3><p class="mt-3 text-alb/65 leading-relaxed">Des matériaux importés et locaux contrôlés, pour des finitions qui tiennent dans le temps.</p></div>
@@ -167,7 +183,7 @@ body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#FAF8F6;col
         <a href="tel:+212661439132" class="btn btn-d">Appeler le 06 61 43 91 32</a>
       </div>
       <dl class="mt-12 divide-y divide-char/15 border-y border-char/15">
-        <div class="py-5 sm:flex gap-6"><dt class="sm:w-40 text-copper-dark font-semibold">Adresse</dt><dd>57 Rue Mohamed Benjelloun, Fès 30050, Maroc<br><span class="text-sm text-ardoise/60">Plus Code : 22P3+6G Fès</span></dd></div>
+        <div class="py-5 sm:flex gap-6"><dt class="sm:w-40 text-copper-dark font-semibold">Adresse</dt><dd>RIAD YASSAMIN, Magasin 2 N° 62 A.Lot, Ain chkf, Fès 30050</dd></div>
         <div class="py-5 sm:flex gap-6"><dt class="sm:w-40 text-copper-dark font-semibold">Horaires</dt><dd>Ouvert du lundi au samedi, de 09h00 à 19h00</dd></div>
         <div class="py-5 sm:flex gap-6"><dt class="sm:w-40 text-copper-dark font-semibold">Téléphone / WhatsApp</dt><dd><a href="tel:+212661439132" class="hover:text-copper-dark">06 61 43 91 32</a><br><span class="text-sm text-ardoise/60">+212 6 61 43 91 32</span></dd></div>
         <div class="py-5 sm:flex gap-6"><dt class="sm:w-40 text-copper-dark font-semibold">Service</dt><dd>Showroom à Fès et livraison partout au Maroc</dd></div>
@@ -175,9 +191,9 @@ body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#FAF8F6;col
     </div>
     <div class="rv" style="transition-delay:.15s">
       <div class="aspect-[4/3] bg-char/10">
-        <iframe title="Carte : Palais Ceramic, Fès" src="https://www.google.com/maps?q=57+Rue+Mohamed+Benjelloun,+F%C3%A8s,+Maroc&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="w-full h-full border-0"></iframe>
+        <iframe title="Carte : Palais Ceramic, Fès" src="https://www.google.com/maps?q=33.999506,-5.0099245&amp;z=17&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="w-full h-full border-0"></iframe>
       </div>
-      <a href="https://www.google.com/maps/dir/?api=1&destination=57+Rue+Mohamed+Benjelloun%2C+F%C3%A8s%2C+Maroc" target="_blank" rel="noopener" class="btn btn-d w-full mt-4">Ouvrir l'itinéraire dans Google Maps</a>
+      <a href="https://www.google.com/maps/place/Palais+céramic+by+2B2M+CERAMIC+%26+DESIGN/@33.9995104,-5.0125048,17z/data=!4m14!1m7!3m6!1s0xd9f8b292e134291:0x9b7aad1f00105e51!2sPalais+céramic+by+2B2M+CERAMIC+%26+DESIGN!8m2!3d33.999506!4d-5.0099245!16s%2Fg%2F11tcxsl38l!3m5!1s0xd9f8b292e134291:0x9b7aad1f00105e51!8m2!3d33.999506!4d-5.0099245!16s%2Fg%2F11tcxsl38l" target="_blank" rel="noopener" class="btn btn-d w-full mt-4">Ouvrir l'itinéraire dans Google Maps</a>
     </div>
   </div>
 </section>
@@ -188,7 +204,7 @@ body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#FAF8F6;col
   <div class="max-w-7xl mx-auto px-5 grid md:grid-cols-3 gap-12">
     <div>
       <div class="flex items-center gap-4">
-        <span class="shrink-0 bg-[#D2BEA0] px-2.5 py-2"><svg class="mk h-14 w-10" aria-hidden="true"><use href="#lg"/></svg></span>
+        <svg class="mk-h h-14 w-10 shrink-0" aria-hidden="true"><use href="#lg"/></svg>
         <div class="leading-none">
           <p class="font-serif text-2xl tracking-[.16em] text-alb">PALAIS CERAMIC</p>
           <p lang="ar" class="font-ar text-alb/90 text-xl leading-tight mt-1">قصر السيراميك</p>
@@ -204,10 +220,13 @@ body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#FAF8F6;col
     <div>
       <h3 class="font-serif text-xl text-alb">Coordonnées</h3>
       <ul class="mt-4 space-y-2 text-sm">
-        <li>57 Rue Mohamed Benjelloun, Fès 30050, Maroc</li>
+        <li>RIAD YASSAMIN, Magasin 2 N° 62 A.Lot, Ain chkf, Fès 30050</li>
         <li>Lundi au samedi, 09h00 à 19h00</li>
         <li><a href="tel:+212661439132" class="hover:text-copper-light">+212 6 61 43 91 32</a></li>
-        <li class="flex gap-5 pt-2"><a href="https://www.facebook.com/" target="_blank" rel="noopener" class="text-copper hover:text-alb">Facebook</a><a href="https://www.instagram.com/" target="_blank" rel="noopener" class="text-copper hover:text-alb">Instagram</a></li>
+        <li class="flex gap-3 pt-3">
+          <a href="https://www.facebook.com/profile.php?id=100049022753717" target="_blank" rel="noopener noreferrer" aria-label="Palais Ceramic sur Facebook" class="w-11 h-11 rounded-full bg-[#1877F2] text-white grid place-items-center shadow-md hover:scale-105 hover:brightness-110 transition"><svg class="w-5 h-5" aria-hidden="true"><use href="#fb"/></svg></a>
+          <a href="https://www.instagram.com/palaisceramic" target="_blank" rel="noopener noreferrer" aria-label="Palais Ceramic sur Instagram" style="background:linear-gradient(45deg,#F58529,#DD2A7B,#8134AF)" class="w-11 h-11 rounded-full text-white grid place-items-center shadow-md hover:scale-105 hover:brightness-110 transition"><svg class="w-5 h-5" aria-hidden="true"><use href="#ig"/></svg></a>
+        </li>
       </ul>
     </div>
   </div>
@@ -220,6 +239,16 @@ body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#FAF8F6;col
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 const U=(i,w=800)=>`https://images.unsplash.com/photo-${i}?auto=format&fit=crop&w=${w}&q=75`;
 const WA='https://wa.me/212661439132?text=';
+// ====== HERO : IMAGES DU DIAPORAMA ======
+// Pour utiliser vos photos : mettez-les dans un dossier /images et remplacez chaque src
+// par 'images/hero-1-showroom.jpg', etc. (1920x1080 conseillé, moins de 400 Ko).
+const HERO_SLIDES=[
+  {src:U('1620626011761-996317b8d101',1920),alt:'Showroom : salle de bain haut de gamme'},  // hero-1-showroom.jpg
+  {src:U('1600573472550-8090b5e0745e',1920),alt:'Carrelage grand format'},                   // hero-2-carrelage.jpg
+  {src:U('1552321554-5fefe8c9ef14',1920),alt:'Vasques et miroirs design'},                    // hero-3-vasques-miroirs.jpg
+  {src:U('1600607687939-ce8a6c25118c',1920),alt:'Ambiance showroom et aménagement'}          // hero-4-ambiance.jpg
+];
+
 const S=[
 ['car','Carrelage','الزليج','Grès cérame grand format, effet marbre, bois ou béton ciré, zellige moderne et faïences murales.','1600573472550-8090b5e0745e'],
 ['san','Sanitaire','أدوات صحية','WC suspendus, bidets et pièces en céramique émaillée pour une salle de bain durable.','1584622650111-993a426fbf0a'],
@@ -296,6 +325,22 @@ $('#next').onclick=()=>nudge-=340;
   tr.style.transform=`translate3d(${x}px,0,0)`;
   requestAnimationFrame(loop);
 })(last);
+
+// Diaporama du Hero
+$('#hs').innerHTML=HERO_SLIDES.map((h,j)=>`<img src="${h.src}" alt="${h.alt}" class="hs-i${j?'':' on'}" ${j?'loading="lazy"':'fetchpriority="high"'}>`).join('');
+const hi=[...$$('.hs-i')],dots=$('#hdots'),HN=HERO_SLIDES.length;
+dots.innerHTML=HERO_SLIDES.map((h,j)=>`<button data-j="${j}" class="py-4" aria-label="Image ${j+1}"><i class="block h-[3px] w-8 transition-colors"></i></button>`).join('');
+let hc=0,ht;
+function go(n){
+  hc=(n+HN)%HN;
+  hi.forEach((e,j)=>e.classList.toggle('on',j===hc));
+  [...dots.children].forEach((b,j)=>b.firstChild.className='block h-[3px] w-8 transition-colors '+(j===hc?'bg-copper-light':'bg-white/35'));
+  clearInterval(ht);if(!still)ht=setInterval(()=>go(hc+1),6000);
+}
+$('#hp').onclick=()=>go(hc-1);
+$('#hn').onclick=()=>go(hc+1);
+dots.onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.j)};
+go(0);
 
 // Apparition au défilement
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});

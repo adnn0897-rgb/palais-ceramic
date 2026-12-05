@@ -275,6 +275,25 @@ const P=[
 ['acc','Porte-Serviettes Mural Design','Barre murale en laiton ou inox, plusieurs longueurs et finitions.','1615873968403-89e068629265'],
 ['acc','Set d\'Accessoires Salle de Bain','Porte-savon, distributeur et brosse WC assortis, finition au choix.','1618221195710-dd6b41faaea6']
 ];
+// ====== CATALOGUE CARRELAGE : nom exact + photo (dossier images/) ======
+// Pour ajouter ou changer un modèle : modifiez une ligne ['NOM', 'fichier', 'description'].
+const TILES=[
+['1065','1065.jpeg','Effet marbre gris anthracite, fines veines claires. Finition brillante.'],
+['1580 A','1580_A.jpeg','Beige crème nuancé au veinage discret, pour des sols lumineux. Finition brillante.'],
+['ATLANTA CREMA','ATLANTA_CREMA.jpeg','Fond crème traversé de veines cuivrées. Caisse de 3 pièces, 2,16 m². Brillant.'],
+['DJ 12088H','DJ_12088H.jpeg','Noir profond, volutes blanches et touches dorées. Caisse de 3 pièces, 2,16 m².'],
+['FG 12123','FG_12123.jpeg','Gris béton mat à l\'aspect minéral, sobre et contemporain.'],
+['GLAMPUL CREMA 120X60','GLAMPUL_CREMA120X60.jpeg','Beige crème nuancé, fines veines claires. Format 120x60 cm, finition brillante.'],
+['P 12015','P_12015.jpeg','Blanc lumineux marqué de veines grises profondes. Finition brillante.'],
+['P 12022','P_12022.jpeg','Anthracite rubané, veines dorées et blanches. Finition brillante.'],
+['P 12084','P_12084.jpeg','Effet onyx crème, veinage doré et gris. 3 pièces par caisse. Finition brillante.'],
+['P 12160 H','P_12160H.jpeg','Ondulations brun-rouge et grises, effet onyx. Format 60x120 cm, 3 pièces par caisse.'],
+['P 12168','P_12168.jpeg','Gris clair effet pierre fossile aux fines inclusions. Caisse de 2,16 m².'],
+['P 12218','P_12218.jpeg','Blanc veiné de gris et de filets dorés brillants. Finition brillante.'],
+['P12023','P12023.jpeg','Effet onyx vert d\'eau très clair, veines beiges. Finition brillante.']
+];
+P.unshift(...TILES.map(([n,f,d])=>['car',n,d,'images/'+f]));
+
 const R=[['Salle de bain complète','1552321554-5fefe8c9ef14'],['Douche à l\'italienne','1620626011761-996317b8d101'],['Vasque et meuble suspendu','1595526114035-0d45ed16cfbf'],['Miroir LED rond','1600121848594-d8644e57abab'],['Carrelage grand format','1600573472550-8090b5e0745e'],['Robinetterie laiton','1600566753190-17f0baa2a6c3'],['Baignoire îlot','1507652313519-d4e9174996dd'],['Sol effet marbre','1513694203232-719a280e022f']];
 
 // Spécialités (section + footer)
@@ -293,7 +312,7 @@ bg.onclick=()=>bg.setAttribute('aria-expanded',!mn.classList.toggle('hidden'));
 mn.onclick=e=>{if(e.target.closest('a')){mn.classList.add('hidden');bg.setAttribute('aria-expanded',false)}};
 
 // Catalogue filtrable
-const card=([k,n,d,i])=>`<article class="fi bg-[#1f1a17] border border-white/10 flex flex-col"><div class="zoom fb relative aspect-[4/3] overflow-hidden"><img src="${U(i)}" alt="${n}" loading="lazy" class="w-full h-full object-cover"><span class="absolute top-3 left-3 bg-char/80 backdrop-blur text-copper text-xs px-3 py-1.5">${L[k]}</span></div><div class="p-6 flex flex-col flex-1"><h3 class="font-serif text-2xl leading-tight">${n}</h3><p class="text-sm text-alb/60 mt-2 leading-relaxed flex-1">${d}</p><p class="text-copper text-sm font-medium mt-5">Sur devis</p><a href="${WA+encodeURIComponent('Bonjour Palais Ceramic - By 2B2M Ceramic & Design, je souhaite avoir un devis pour : '+n)}" target="_blank" rel="noopener" class="btn btn-o mt-3"><svg class="w-4 h-4"><use href="#w"/></svg>Commander / Devis WhatsApp</a></div></article>`;
+const card=([k,n,d,i])=>`<article class="fi bg-[#1f1a17] border border-white/10 flex flex-col"><div class="zoom fb relative ${i.includes('/')?'aspect-[3/4]':'aspect-[4/3]'} overflow-hidden"><img src="${i.includes('/')?i:U(i)}" alt="${n}" loading="lazy" class="w-full h-full object-cover"><span class="absolute top-3 left-3 bg-char/80 backdrop-blur text-copper text-xs px-3 py-1.5">${L[k]}</span></div><div class="p-6 flex flex-col flex-1"><h3 class="font-serif text-2xl leading-tight">${n}</h3><p class="text-sm text-alb/60 mt-2 leading-relaxed flex-1">${d}</p><p class="text-copper text-sm font-medium mt-5">Sur devis</p><a href="${WA+encodeURIComponent('Bonjour Palais Ceramic - By 2B2M Ceramic & Design, je souhaite avoir un devis pour : '+n)}" target="_blank" rel="noopener" class="btn btn-o mt-3"><svg class="w-4 h-4"><use href="#w"/></svg>Commander / Devis WhatsApp</a></div></article>`;
 const T=[['all','Tout'],...S.map(x=>[x[0],x[1]])];
 const on='bg-copper-dark border-copper text-white font-semibold',off='border-white/25 text-alb/80 hover:border-copper-light hover:text-copper-light';
 $('#tabs').innerHTML=T.map(([k,t])=>`<button data-k="${k}" class="px-4 py-2 text-[13px] sm:px-5 sm:py-2.5 sm:text-sm border transition">${t}</button>`).join('');

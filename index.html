@@ -138,18 +138,17 @@ body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#FAF8F6;col
 </section>
 
 <!-- RÉALISATIONS -->
-<section id="realisations" class="py-24 lg:py-32 overflow-hidden">
-  <div class="max-w-7xl mx-auto px-5 flex flex-wrap items-end justify-between gap-6">
+<section id="realisations" class="py-24 lg:py-32">
+  <div class="max-w-7xl mx-auto px-5">
     <div class="rv max-w-3xl">
       <h2 class="font-serif text-4xl md:text-6xl leading-tight text-char">Nos réalisations &amp; savoir-faire en images</h2>
-      <p class="mt-5 text-lg text-ardoise/80 leading-relaxed">Salles de bain complètes, carrelage grand format, vasques, miroirs LED et robinetterie : des inspirations pour votre projet.</p>
+      <p class="mt-5 text-lg text-ardoise/80 leading-relaxed">Des chantiers de l'avant à l'après, puis une sélection de réalisations. Faites glisser le curseur pour comparer.</p>
     </div>
-    <div class="flex gap-3">
-      <button id="prev" class="w-12 h-12 shrink-0 touch-manipulation select-none border border-char/30 hover:bg-char hover:text-alb transition text-xl" aria-label="Image précédente">&lt;</button>
-      <button id="next" class="w-12 h-12 shrink-0 touch-manipulation select-none border border-char/30 hover:bg-char hover:text-alb transition text-xl" aria-label="Image suivante">&gt;</button>
-    </div>
+    <h3 class="rv mt-16 font-serif text-3xl text-char">Transformations avant / après</h3>
+    <div id="ba" class="mt-8 columns-1 md:columns-2 gap-6"></div>
+    <h3 class="rv mt-16 font-serif text-3xl text-char">Réalisations en images</h3>
+    <div id="rg" class="mt-8 columns-1 sm:columns-2 lg:columns-3 gap-5"></div>
   </div>
-  <div id="vp" class="mt-12 overflow-hidden min-h-[325px] sm:min-h-[400px]" style="touch-action:pan-y" aria-label="Défilement de réalisations"><div id="track" class="relative flex gap-4 sm:gap-5 w-max will-change-transform"></div></div>
 </section>
 
 <!-- POURQUOI -->
@@ -314,7 +313,6 @@ const TILES=[
 ];
 P.unshift(...TILES.map(([n,f,d])=>['car',n,d,f]));
 
-const R=[['Salle de bain complète','1552321554-5fefe8c9ef14'],['Douche à l\'italienne','1620626011761-996317b8d101'],['Vasque et meuble suspendu','1595526114035-0d45ed16cfbf'],['Miroir LED rond','1600121848594-d8644e57abab'],['Carrelage grand format','1600573472550-8090b5e0745e'],['Robinetterie laiton','1600566753190-17f0baa2a6c3'],['Baignoire îlot','1507652313519-d4e9174996dd'],['Sol effet marbre','1513694203232-719a280e022f']];
 
 // Spécialités (section + footer)
 $('#ug').innerHTML=S.map(([k,n,a,d,i],j)=>`<a href="#catalogue" data-f="${k}" class="rv zoom fb relative overflow-hidden text-alb ${j?'':'col-span-2'}" style="transition-delay:${(j%3)*.1}s"><img src="${U(i,900)}" alt="${n}" loading="lazy" class="absolute inset-0 w-full h-full object-cover"><div class="absolute inset-0 bg-gradient-to-t from-char/95 via-char/30 to-transparent"></div><div class="absolute bottom-0 p-4 sm:p-6"><h3 class="font-serif leading-tight ${j?'text-xl sm:text-2xl':'text-3xl sm:text-4xl'}">${n}</h3><p lang="ar" class="font-ar text-copper text-base sm:text-lg mt-1">${a}</p><p class="hidden sm:block text-sm text-alb/75 mt-2 leading-relaxed">${d}</p><span class="inline-block mt-3 text-copper text-sm border-b border-copper/50 pb-0.5">Voir la sélection</span></div></a>`).join('');
@@ -345,26 +343,32 @@ $('#tabs').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.k)
 document.addEventListener('click',e=>{const a=e.target.closest('[data-f]');if(a)show(a.dataset.f)});
 show('all');
 
-// Carrousel infini : pause au survol + flèches
-const tr=$('#track'),vp=$('#vp'),item=([t,i])=>`<figure class="zoom fb relative shrink-0 w-[260px] h-[325px] sm:w-[320px] sm:h-[400px] overflow-hidden text-alb"><img src="${U(i,700)}" alt="${t}" decoding="async" class="absolute inset-0 w-full h-full object-cover"><figcaption class="absolute inset-x-0 bottom-0 p-5 pt-16 bg-gradient-to-t from-char/90 to-transparent font-serif text-xl">${t}</figcaption></figure>`;
-tr.innerHTML=R.map(item).join('')+R.map(item).join('');
-let x=0,nudge=0,paused=false,last=performance.now();
+// ====== RÉALISATIONS : photos à la racine du dépôt (mêmes noms de fichiers) ======
+// Avant / après : [titre, fichier avant, fichier après, format du cadre, cadrage]
+const BA=[
+['Transformation Vasques & Mur Marbre / Bois','avant 1.jpeg','apres 1.jpeg','4/3','50% 50%'],
+['Transformation Vasque & Niche Bois','avant 2.jpeg','apres 2.jpeg','3/4','50% 60%'],
+['Transformation Piscine & Extérieur','avant 3.jpeg','apres 3.jpeg','3/4','50% 55%'],
+['Transformation Cuisine Moderne','avant 4.jpeg','apres 4.jpeg','4/3','50% 50%']
+];
+// Réalisations : [titre, fichier, format largeur/hauteur de la photo]
+const RG=[
+['Double Vasque & Mur Marbre Veinée','realisation 1.jpeg','1280/589'],
+['Escalier Marbre & Habillage Bois','realisation 2.jpeg','1280/588'],
+['Hammam & Mosaïque Noire','realisation 3.jpeg','589/1280'],
+['Salle d\'Eau Marbre Blanc & Noir','realisation 4.jpeg','589/1280'],
+['Vasque Dorée & Mur Marbre Gris','realisation 5.jpeg','589/1280'],
+['Douche Italienne Marbre & Bois','realisation 6.jpeg','1600/737']
+];
+const enc=encodeURI;
+$('#ba').innerHTML=BA.map(([t,a,b,ar,pos])=>`<article class="rv break-inside-avoid mb-8"><div data-ba class="relative overflow-hidden bg-char/10" style="aspect-ratio:${ar}"><img src="${enc(b)}" alt="Après : ${t}" loading="lazy" class="absolute inset-0 w-full h-full object-cover" style="object-position:${pos}"><div class="ba-b absolute inset-0" style="clip-path:inset(0 50% 0 0)"><img src="${enc(a)}" alt="Avant : ${t}" loading="lazy" class="absolute inset-0 w-full h-full object-cover" style="object-position:${pos}"></div><span class="absolute left-3 top-3 bg-char/70 text-white text-xs px-3 py-1.5">Avant</span><span class="absolute right-3 top-3 bg-char/70 text-white text-xs px-3 py-1.5">Après</span><div class="ba-h absolute inset-y-0 w-px bg-white pointer-events-none" style="left:50%"><span class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white text-char grid place-items-center shadow-lg"><svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span></div><input type="range" min="0" max="100" value="50" aria-label="Comparer avant et après : ${t}" class="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize" style="touch-action:pan-y"></div><h3 class="font-serif text-2xl text-char mt-4">${t}</h3></article>`).join('');
+$('#rg').innerHTML=RG.map(([t,f,ar])=>`<figure class="rv zoom relative mb-5 break-inside-avoid overflow-hidden bg-char/10 text-alb" style="aspect-ratio:${ar}"><img src="${enc(f)}" alt="${t}" loading="lazy" class="absolute inset-0 w-full h-full object-cover"><figcaption class="absolute inset-x-0 bottom-0 p-5 pt-16 bg-gradient-to-t from-char/90 to-transparent font-serif text-xl">${t}</figcaption></figure>`).join('');
+$$('[data-ba]').forEach(b=>{
+  const inp=b.querySelector('input'),bef=b.querySelector('.ba-b'),hd=b.querySelector('.ba-h');
+  const set=()=>{bef.style.clipPath=`inset(0 ${100-inp.value}% 0 0)`;hd.style.left=inp.value+'%'};
+  inp.addEventListener('input',set);set();
+});
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-vp.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')paused=true});
-vp.addEventListener('pointerleave',()=>paused=false);
-vp.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')paused=true});
-['pointerup','pointercancel'].forEach(n=>vp.addEventListener(n,e=>{if(e.pointerType!=='mouse')paused=false}));
-$('#prev').onclick=()=>nudge+=340;
-$('#next').onclick=()=>nudge-=340;
-(function loop(t){
-  const dt=Math.min(t-last,50);last=t;
-  const period=tr.children[R.length].offsetLeft;
-  if(!paused&&!still)x-=dt*.04;
-  if(nudge){const s=nudge*.12;x+=s;nudge-=s;if(Math.abs(nudge)<.5)nudge=0}
-  if(period){while(x<=-period)x+=period;while(x>0)x-=period}
-  tr.style.transform=`translate3d(${x}px,0,0)`;
-  requestAnimationFrame(loop);
-})(last);
 
 // Diaporama du Hero
 $('#hs').innerHTML=HERO_SLIDES.map((h,j)=>`<img src="${h.src}" alt="${h.alt}" class="hs-i${j?'':' on'}" ${j?'loading="lazy"':'fetchpriority="high"'}>`).join('');

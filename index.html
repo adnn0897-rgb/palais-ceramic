@@ -346,19 +346,19 @@ show('all');
 // ====== RÉALISATIONS : photos à la racine du dépôt (mêmes noms de fichiers) ======
 // Avant / après : [titre, fichier avant, fichier après, format du cadre, cadrage]
 const BA=[
-['Transformation Vasques & Mur Marbre / Bois','avant 1.jpeg','apres 1.jpeg','4/3','50% 50%'],
+['Transformation Vasques & Mur Carrelage / Bois','avant 1.jpeg','apres 1.jpeg','4/3','50% 50%'],
 ['Transformation Vasque & Niche Bois','avant 2.jpeg','apres 2.jpeg','3/4','50% 60%'],
 ['Transformation Piscine & Extérieur','avant 3.jpeg','apres 3.jpeg','3/4','50% 55%'],
 ['Transformation Cuisine Moderne','avant 4.jpeg','apres 4.jpeg','4/3','50% 50%']
 ];
 // Réalisations : [titre, fichier, format largeur/hauteur de la photo]
 const RG=[
-['Double Vasque & Mur Marbre Veinée','realisation 1.jpeg','1280/589'],
-['Escalier Marbre & Habillage Bois','realisation 2.jpeg','1280/588'],
+['Double Vasque & Mur Carrelage Effet Marbre','realisation 1.jpeg','1280/589'],
+['Escalier Carrelage & Habillage Bois','realisation 2.jpeg','1280/588'],
 ['Hammam & Mosaïque Noire','realisation 3.jpeg','589/1280'],
-['Salle d\'Eau Marbre Blanc & Noir','realisation 4.jpeg','589/1280'],
-['Vasque Dorée & Mur Marbre Gris','realisation 5.jpeg','589/1280'],
-['Douche Italienne Marbre & Bois','realisation 6.jpeg','1600/737']
+['Salle d\'Eau Carrelage Blanc & Noir','realisation 4.jpeg','589/1280'],
+['Vasque Dorée & Mur Carrelage Gris','realisation 5.jpeg','589/1280'],
+['Douche Italienne Carrelage & Bois','realisation 6.jpeg','1600/737']
 ];
 const enc=encodeURI;
 $('#ba').innerHTML=BA.map(([t,a,b,ar,pos])=>`<article class="rv break-inside-avoid mb-8"><div data-ba class="relative overflow-hidden bg-char/10" style="aspect-ratio:${ar}"><img src="${enc(b)}" alt="Après : ${t}" loading="lazy" class="absolute inset-0 w-full h-full object-cover" style="object-position:${pos}"><div class="ba-b absolute inset-0" style="clip-path:inset(0 50% 0 0)"><img src="${enc(a)}" alt="Avant : ${t}" loading="lazy" class="absolute inset-0 w-full h-full object-cover" style="object-position:${pos}"></div><span class="absolute left-3 top-3 bg-char/70 text-white text-xs px-3 py-1.5">Avant</span><span class="absolute right-3 top-3 bg-char/70 text-white text-xs px-3 py-1.5">Après</span><div class="ba-h absolute inset-y-0 w-px bg-white pointer-events-none" style="left:50%"><span class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white text-char grid place-items-center shadow-lg"><svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span></div><input type="range" min="0" max="100" value="50" aria-label="Comparer avant et après : ${t}" class="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize" style="touch-action:pan-y"></div><h3 class="font-serif text-2xl text-char mt-4">${t}</h3></article>`).join('');

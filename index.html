@@ -118,8 +118,8 @@ body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#FAF8F6;col
 <section id="univers" class="py-24 lg:py-32">
   <div class="max-w-7xl mx-auto px-5">
     <div class="rv max-w-3xl">
-      <h2 class="font-serif text-4xl md:text-6xl leading-tight text-char">Sept spécialités, une même exigence de finition</h2>
-      <p class="mt-5 text-lg text-ardoise/80 leading-relaxed">Du carrelage aux accessoires, tout se choisit au même endroit, avec le même niveau d'exigence.</p>
+      <h2 class="font-serif text-4xl md:text-6xl leading-tight text-char">Cinq spécialités, une même exigence de finition</h2>
+      <p class="mt-5 text-lg text-ardoise/80 leading-relaxed">Du carrelage à l'équipement de salle de bain, tout se choisit au même endroit, avec le même niveau d'exigence.</p>
     </div>
     <div id="ug" class="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 auto-rows-[250px] sm:auto-rows-[320px] lg:auto-rows-[380px]"></div>
   </div>
@@ -133,6 +133,7 @@ body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#FAF8F6;col
       <p class="mt-5 text-lg text-alb/70 leading-relaxed">Chaque pièce est chiffrée selon vos dimensions, la quantité et la livraison. Choisissez, puis recevez votre devis sur WhatsApp.</p>
     </div>
     <div id="tabs" class="mt-10 flex flex-wrap gap-3" role="group" aria-label="Filtrer le catalogue"></div>
+    <div id="subtabs" class="hidden" role="group" aria-label="Filtrer le carrelage"></div>
     <div id="grid" class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6" aria-live="polite"></div>
   </div>
 </section>
@@ -252,10 +253,8 @@ const S=[
 ['car','Carrelage','الزليج','Grès cérame grand format, effet marbre, bois ou béton ciré, zellige moderne et faïences murales.','1600573472550-8090b5e0745e'],
 ['san','Sanitaire','أدوات صحية','WC suspendus, bidets et pièces en céramique émaillée pour une salle de bain durable.','1584622650111-993a426fbf0a'],
 ['vas','Vasques','مغاسل','Vasques à poser ou encastrées et meubles vasques suspendus, simples ou doubles.','1595526114035-0d45ed16cfbf'],
-['mir','Miroirs LED & Design','مرايا','Miroirs rétroéclairés, ronds ou rectangulaires, pour une lumière douce et un décor soigné.','1552321554-5fefe8c9ef14'],
 ['rob','Robinetterie','حنفية / صنيور','Mitigeurs, colonnes de douche et robinets en finition chromée, noire ou laiton brossé.','1600121848594-d8644e57abab'],
 ['equ','Équipement de Salle de Bain','تجهيزات الحمامات','Baignoires, parois de douche et rangements pour composer une salle de bain complète.','1507652313519-d4e9174996dd'],
-['acc','Accessoires','إكسسوارات','Porte-serviettes, distributeurs et supports assortis pour soigner chaque détail.','1620626011761-996317b8d101']
 ];
 const L=Object.fromEntries(S.map(x=>[x[0],x[1]]));
 const P=[
@@ -263,14 +262,10 @@ const P=[
 ['san','Bidet Suspendu Céramique Blanc Brillant','Céramique émaillée blanc brillant, fixation murale invisible, entretien facile.','1620626011761-996317b8d101'],
 ['vas','Vasque à Poser Ovale Blanc Mat','Forme ovale épurée en céramique, à poser sur plan, avec ou sans trop-plein.','1595526114035-0d45ed16cfbf'],
 ['vas','Meuble Vasque Double Suspendu','Deux vasques intégrées, façades au choix et rangements. Fabrication sur-mesure.','1600121848594-d8644e57abab'],
-['mir','Miroir LED Rond Rétroéclairé','Éclairage LED intégré, variateur tactile et anti-buée pour une lumière douce.','1552321554-5fefe8c9ef14'],
-['mir','Miroir Design Cadre Laiton','Cadre fin en laiton brossé, verre argenté, plusieurs dimensions disponibles.','1616486338812-3dadae4b4ace'],
 ['rob','Mitigeur Lavabo Laiton Brossé','Corps en laiton massif, cartouche céramique, finition brossée au choix.','1564540583246-934409427776'],
 ['rob','Colonne de Douche Pluie Laiton','Pomme de pluie, douchette et mitigeur thermostatique, finition laiton brossé.','1600566753190-17f0baa2a6c3'],
 ['equ','Baignoire Îlot Ovale Blanche','Baignoire autoportante en acrylique à la ligne ovale contemporaine.','1507652313519-d4e9174996dd'],
 ['equ','Paroi de Douche à l\'Italienne','Verre trempé 8 mm, profilés fins noirs ou laiton, fabrication sur-mesure.','1620626011761-996317b8d101'],
-['acc','Porte-Serviettes Mural Design','Barre murale en laiton ou inox, plusieurs longueurs et finitions.','1615873968403-89e068629265'],
-['acc','Set d\'Accessoires Salle de Bain','Porte-savon, distributeur et brosse WC assortis, finition au choix.','1618221195710-dd6b41faaea6']
 ];
 // ====== CATALOGUE CARRELAGE : nom exact + photo (fichier à la racine, à côté de index.html) ======
 // Pour ajouter ou changer un modèle : modifiez une ligne ['NOM', 'fichier', 'description'].
@@ -304,8 +299,8 @@ const TILES=[
 ['GLAMMPUL CREMA MATT','GLAMMPUL CREMA MATT.jpeg','Beige crème nuancé, fines veines claires. Format 60x120 cm, mat, caisse de 3 pièces (2,16 m²).'],
 ['ONYX GRIS 1614','ONYX GRIS 1614.jpeg','Effet onyx gris clair aux nuances nuageuses. Caisse de 2,16 m². Finition polie.'],
 ['P 66001 MATT','P 66001 MATT.jpeg','Gris clair effet pierre fossile aux fines inclusions. Format carré, finition mate.'],
-['P 66001 POLI 1650.60 M2','P 66001 POLI 1650.60 M2.jpeg','Gris clair effet pierre fossile aux fines inclusions. Finition polie.'],
-['P 66001 POLI 2982.60 M2','P 66001 POLI 2982.60 M2.jpeg','Beige crème effet pierre fossile aux veinules dorées. Finition polie.'],
+['P 66001 POLI','P 66001 POLI 1650.60 M2.jpeg','Gris clair effet pierre fossile aux fines inclusions. Finition polie.'],
+['P 66001 POLI','P 66001 POLI 2982.60 M2.jpeg','Beige crème effet pierre fossile aux veinules dorées. Finition polie.'],
 ['P 66002 MATT','P 66002 MATT.jpeg','Beige crème effet pierre fossile aux veinules dorées. Format carré, finition mate.'],
 ['SHANON GRAPHITE 60X120 MATT ESPAGNE','SHANON GRAPHITE 60X120 MATT ESPAGNE.jpeg','Effet métal oxydé graphite aux nuances brun-rouille. Format 60x120 cm, mat, origine Espagne.'],
 ['STATUARIO JUPITER','STATUARIO JUPITER.jpeg','Blanc lumineux traversé de veines gris anthracite très marquées. Finition polie.'],
@@ -319,7 +314,7 @@ P.unshift(...TILES.map(([n,f,d])=>['car',n,d,f]));
 
 
 // Spécialités (section + footer)
-$('#ug').innerHTML=S.map(([k,n,a,d,i],j)=>`<a href="#catalogue" data-f="${k}" class="rv zoom fb relative overflow-hidden text-alb ${j?'':'col-span-2'}" style="transition-delay:${(j%3)*.1}s"><img src="${U(i,900)}" alt="${n}" loading="lazy" class="absolute inset-0 w-full h-full object-cover"><div class="absolute inset-0 bg-gradient-to-t from-char/95 via-char/30 to-transparent"></div><div class="absolute bottom-0 p-4 sm:p-6"><h3 class="font-serif leading-tight ${j?'text-xl sm:text-2xl':'text-3xl sm:text-4xl'}">${n}</h3><p lang="ar" class="font-ar text-copper text-base sm:text-lg mt-1">${a}</p><p class="hidden sm:block text-sm text-alb/75 mt-2 leading-relaxed">${d}</p><span class="inline-block mt-3 text-copper text-sm border-b border-copper/50 pb-0.5">Voir la sélection</span></div></a>`).join('');
+$('#ug').innerHTML=S.map(([k,n,a,d,i],j)=>`<a href="#catalogue" data-f="${k}" class="rv zoom fb relative overflow-hidden text-alb ${j===0?'col-span-2':j>2?'lg:col-span-2':''}" style="transition-delay:${(j%3)*.1}s"><img src="${U(i,900)}" alt="${n}" loading="lazy" class="absolute inset-0 w-full h-full object-cover"><div class="absolute inset-0 bg-gradient-to-t from-char/95 via-char/30 to-transparent"></div><div class="absolute bottom-0 p-4 sm:p-6"><h3 class="font-serif leading-tight ${j?'text-xl sm:text-2xl':'text-3xl sm:text-4xl'}">${n}</h3><p lang="ar" class="font-ar text-copper text-base sm:text-lg mt-1">${a}</p><p class="hidden sm:block text-sm text-alb/75 mt-2 leading-relaxed">${d}</p><span class="inline-block mt-3 text-copper text-sm border-b border-copper/50 pb-0.5">Voir la sélection</span></div></a>`).join('');
 $('#fl').innerHTML=S.map(x=>`<li><a href="#catalogue" data-f="${x[0]}" class="hover:text-copper-light">${x[1]}</a></li>`).join('');
 
 // Liens WhatsApp & images
@@ -335,15 +330,23 @@ mn.onclick=e=>{if(e.target.closest('a')){mn.classList.add('hidden');bg.setAttrib
 
 // Catalogue filtrable
 const loc=f=>/\.jpe?g$/i.test(f);
-const card=([k,n,d,i])=>`<article class="fi bg-[#1f1a17] border border-white/10 flex flex-col"><div class="zoom relative ${loc(i)?'aspect-[3/4]':'fb aspect-[4/3]'} overflow-hidden"><img src="${loc(i)?encodeURI(i):U(i)}" alt="${n}" loading="lazy" class="w-full h-full object-cover"><span class="absolute top-3 left-3 bg-char/80 backdrop-blur text-copper text-xs px-3 py-1.5">${L[k]}</span></div><div class="p-6 flex flex-col flex-1"><h3 class="font-serif text-2xl leading-tight">${n}</h3><p class="text-sm text-alb/60 mt-2 leading-relaxed flex-1">${d}</p><p class="text-copper text-sm font-medium mt-5">Sur devis</p><a href="${WA+encodeURIComponent('Bonjour Palais Ceramic - By 2B2M Ceramic & Design, je souhaite avoir un devis pour : '+n)}" target="_blank" rel="noopener" class="btn btn-o mt-3"><svg class="w-4 h-4"><use href="#w"/></svg>Commander / Devis WhatsApp</a></div></article>`;
+const card=([k,n,d,i])=>`<article class="fi bg-[#1f1a17] border border-white/10 flex flex-col"><div class="zoom relative ${loc(i)?'aspect-[3/4]':'fb aspect-[4/3]'} overflow-hidden"><img src="${loc(i)?encodeURI(i):U(i)}" alt="${n}" loading="lazy" class="w-full h-full object-cover"><span class="absolute top-3 left-3 bg-char/80 backdrop-blur text-copper text-xs px-3 py-1.5">${k==='car'?(isLoc(n)?'Carrelage local':'Carrelage importé'):L[k]}</span></div><div class="p-6 flex flex-col flex-1"><h3 class="font-serif text-2xl leading-tight">${n}</h3><p class="text-sm text-alb/60 mt-2 leading-relaxed flex-1">${d}</p><p class="text-copper text-sm font-medium mt-5">Sur devis</p><a href="${WA+encodeURIComponent('Bonjour Palais Ceramic - By 2B2M Ceramic & Design, je souhaite avoir un devis pour : '+n)}" target="_blank" rel="noopener" class="btn btn-o mt-3"><svg class="w-4 h-4"><use href="#w"/></svg>Commander / Devis WhatsApp</a></div></article>`;
 const T=[['all','Tout'],...S.map(x=>[x[0],x[1]])];
 const on='bg-copper-dark border-copper text-white font-semibold',off='border-white/25 text-alb/80 hover:border-copper-light hover:text-copper-light';
-$('#tabs').innerHTML=T.map(([k,t])=>`<button data-k="${k}" class="px-4 py-2 text-[13px] sm:px-5 sm:py-2.5 sm:text-sm border transition">${t}</button>`).join('');
+const TB='px-4 py-2 text-[13px] sm:px-5 sm:py-2.5 sm:text-sm border transition ';
+// Carrelage local = série 800xx (80002-80003, 80026-80027...) ; tout le reste du carrelage est importé
+const isLoc=n=>/^800\d\d/.test(n);
+const SUB=[['car','Tous les carrelages'],['car-loc','Carrelage local'],['car-imp','Carrelage importé']];
+const inF=(p,k)=>k==='all'||(k==='car'?p[0]==='car':k==='car-loc'?p[0]==='car'&&isLoc(p[1]):k==='car-imp'?p[0]==='car'&&!isLoc(p[1]):p[0]===k);
+$('#tabs').innerHTML=T.map(([k,t])=>`<button data-k="${k}" class="${TB}">${t}</button>`).join('');
 function show(k){
-  $$('#tabs button').forEach(b=>{const a=b.dataset.k===k;b.className='px-4 py-2 text-[13px] sm:px-5 sm:py-2.5 sm:text-sm border transition '+(a?on:off);b.setAttribute('aria-pressed',a)});
-  $('#grid').innerHTML=P.filter(p=>k==='all'||p[0]===k).map(card).join('');
+  const top=k.startsWith('car')?'car':k,sb=$('#subtabs');
+  $$('#tabs button').forEach(b=>{const a=b.dataset.k===top;b.className=TB+(a?on:off);b.setAttribute('aria-pressed',a)});
+  if(top==='car'){sb.className='mt-4 flex flex-wrap gap-2';sb.innerHTML=SUB.map(([c,t])=>`<button data-k="${c}" aria-pressed="${c===k}" class="px-4 py-1.5 text-[13px] border transition ${c===k?on:off}">${t}</button>`).join('')}
+  else{sb.className='hidden';sb.innerHTML=''}
+  $('#grid').innerHTML=P.filter(p=>inF(p,k)).map(card).join('');
 }
-$('#tabs').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.k)};
+$('#tabs').onclick=$('#subtabs').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.k)};
 document.addEventListener('click',e=>{const a=e.target.closest('[data-f]');if(a)show(a.dataset.f)});
 show('all');
 

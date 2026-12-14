@@ -308,7 +308,27 @@ const TILES=[
 ['glitz nero 120x60','glitz nero 120x60.jpeg','Carrelage grand format effet marbre noir veiné, finition polie. Format 120x60 cm.'],
 ['petra taupe 60x60','petra taupe 60x60.jpeg','Carrelage effet pierre taupe minérale, finition polie. Format 60x60 cm.'],
 ['prozzo beige mt 120x60','prozzo beige mt 120x60.jpeg','Carrelage grand format effet travertin beige, finition polie. Format 120x60 cm.'],
-['statuario shein 120x60','statuario shein 120x60.jpeg','Carrelage grand format effet marbre blanc Statuario, finition polie. Format 120x60 cm.']
+['statuario shein 120x60','statuario shein 120x60.jpeg','Carrelage grand format effet marbre blanc Statuario, finition polie. Format 120x60 cm.'],
+['DENVER 1','DENVER 1.jpeg','Carrelage beige uni aux reflets doux, finition polie.'],
+['DENVER 2','DENVER 2.jpeg','Carrelage crème aux fines veines claires, finition polie.'],
+['DENVER 3','DENVER 3.jpeg','Carrelage blanc crème légèrement veiné, finition polie.'],
+['DENVER 4','DENVER 4.jpeg','Carrelage beige taupe veiné de lignes claires, finition polie.'],
+['DENVER 6','DENVER 6.jpeg','Carrelage blanc nuancé de gris clair, finition polie.'],
+['DENVER 11','DENVER 11.jpeg','Carrelage gris sable uni à l\'aspect granuleux, finition polie.'],
+['DENVER 12','DENVER 12.jpeg','Carrelage beige sable uni à l\'aspect granuleux, finition polie.'],
+['ATLAS 6','ATLAS 6.jpeg','Carrelage crème effet onyx, veines claires et dorées, finition polie.'],
+['ATLAS 7','ATLAS 7.jpeg','Carrelage gris clair nuancé de reflets blancs, finition polie.'],
+['ATLAS 8','ATLAS 8.jpeg','Carrelage gris clair effet pierre, finition polie.'],
+['ATLAS 9','ATLAS 9.jpeg','Carrelage beige clair effet pierre, finition polie.'],
+['ROYAL 601','ROYAL 601.jpeg','Carrelage crème effet onyx aux veines blanches, finition polie.'],
+['ROYAL 621','ROYAL 621.jpeg','Carrelage blanc crème effet onyx à veines dorées. Format 60x60 cm, rectifié, finition polie.'],
+['EL TOBAZ','EL TOBAZ.jpeg','Carrelage grand format effet onyx gris clair à veines orangées, finition polie.'],
+['INDY BLUE 30x60','INDY BLUE 30x60.jpeg','Carrelage effet pierre bleutée, 20 motifs différents. Format 30x60 cm, finition polie.'],
+['OLIMODO 60x60','OLIMODO 60x60.jpeg','Carrelage effet onyx gris bleuté à veines dorées. Format 60x60 cm, finition polie.'],
+['P12005','P12005.jpeg','Carrelage grand format beige veiné de brun, filets dorés, finition polie.'],
+['PACIFIC PEARL 60x120 MAT ESPAGNE','PACIFIC PEARL 60x120 MAT ESPAGNE.jpeg','Carrelage gris clair veiné de lignes sombres. Format 60x120 cm, finition mate, origine Espagne.'],
+['PROZZO GREY GLOSSY','PROZZO GREY GLOSSY.jpeg','Carrelage grand format effet travertin gris, finition polie.'],
+['P12014','P12014.jpeg','Carrelage blanc lumineux veiné de gris anthracite, finition polie.']
 ];
 P.unshift(...TILES.map(([n,f,d])=>['car',n,d,f]));
 
@@ -334,8 +354,8 @@ const card=([k,n,d,i])=>`<article class="fi bg-[#1f1a17] border border-white/10 
 const T=[['all','Tout'],...S.map(x=>[x[0],x[1]])];
 const on='bg-copper-dark border-copper text-white font-semibold',off='border-white/25 text-alb/80 hover:border-copper-light hover:text-copper-light';
 const TB='px-4 py-2 text-[13px] sm:px-5 sm:py-2.5 sm:text-sm border transition ';
-// Carrelage local = série 800xx (80002-80003, 80026-80027...) ; tout le reste du carrelage est importé
-const isLoc=n=>/^800\d\d/.test(n);
+// Carrelage local = série 800xx (80002-80003, 80026-80027...) + DENVER, ATLAS, ROYAL ; tout le reste du carrelage est importé
+const isLoc=n=>/^800\d\d|DENVER|ROYAL|ATLAS/i.test(n);
 const SUB=[['car','Tous les carrelages'],['car-loc','Carrelage local'],['car-imp','Carrelage importé']];
 const inF=(p,k)=>k==='all'||(k==='car'?p[0]==='car':k==='car-loc'?p[0]==='car'&&isLoc(p[1]):k==='car-imp'?p[0]==='car'&&!isLoc(p[1]):p[0]===k);
 $('#tabs').innerHTML=T.map(([k,t])=>`<button data-k="${k}" class="${TB}">${t}</button>`).join('');
@@ -365,11 +385,13 @@ const RG=[
 ['Hammam & Mosaïque Noire','realisation 3.jpeg','589/1280'],
 ['Salle d\'Eau Carrelage Blanc & Noir','realisation 4.jpeg','589/1280'],
 ['Vasque Dorée & Mur Carrelage Gris','realisation 5.jpeg','589/1280'],
-['Douche Italienne Carrelage & Bois','realisation 6.jpeg','1600/737']
+['Douche Italienne Carrelage & Bois','realisation 6.jpeg','1600/737'],
+['Piscine Carrelage Effet Eau Profonde','30x60 piscine espagne.jpeg','576/696','Bassin de piscine revêtu de carrelage effet pierre bleutée, finition polie, avec margelles beiges et cascade.'],
+['Piscine Carrelage Contemporain','realisation.jpeg','1071/1243','Terrasse et grand bassin contemporains en carrelage effet pierre taupe, finition polie.']
 ];
 const enc=encodeURI;
 $('#ba').innerHTML=BA.map(([t,a,b,ar,pos])=>`<article class="rv break-inside-avoid mb-8"><div data-ba class="relative overflow-hidden bg-char/10" style="aspect-ratio:${ar}"><img src="${enc(b)}" alt="Après : ${t}" loading="lazy" class="absolute inset-0 w-full h-full object-cover" style="object-position:${pos}"><div class="ba-b absolute inset-0" style="clip-path:inset(0 50% 0 0)"><img src="${enc(a)}" alt="Avant : ${t}" loading="lazy" class="absolute inset-0 w-full h-full object-cover" style="object-position:${pos}"></div><span class="absolute left-3 top-3 bg-char/70 text-white text-xs px-3 py-1.5">Avant</span><span class="absolute right-3 top-3 bg-char/70 text-white text-xs px-3 py-1.5">Après</span><div class="ba-h absolute inset-y-0 w-px bg-white pointer-events-none" style="left:50%"><span class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white text-char grid place-items-center shadow-lg"><svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span></div><input type="range" min="0" max="100" value="50" aria-label="Comparer avant et après : ${t}" class="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize" style="touch-action:pan-y"></div><h3 class="font-serif text-2xl text-char mt-4">${t}</h3></article>`).join('');
-$('#rg').innerHTML=RG.map(([t,f,ar])=>`<figure class="rv zoom relative mb-5 break-inside-avoid overflow-hidden bg-char/10 text-alb" style="aspect-ratio:${ar}"><img src="${enc(f)}" alt="${t}" loading="lazy" class="absolute inset-0 w-full h-full object-cover"><figcaption class="absolute inset-x-0 bottom-0 p-5 pt-16 bg-gradient-to-t from-char/90 to-transparent font-serif text-xl">${t}</figcaption></figure>`).join('');
+$('#rg').innerHTML=RG.map(([t,f,ar,d])=>`<figure class="rv zoom relative mb-5 break-inside-avoid overflow-hidden bg-char/10 text-alb" style="aspect-ratio:${ar}"><img src="${enc(f)}" alt="${t}${d?' : '+d:''}" loading="lazy" class="absolute inset-0 w-full h-full object-cover"><figcaption class="absolute inset-x-0 bottom-0 p-5 pt-16 bg-gradient-to-t from-char/90 to-transparent font-serif text-xl">${t}</figcaption></figure>`).join('');
 $$('[data-ba]').forEach(b=>{
   const inp=b.querySelector('input'),bef=b.querySelector('.ba-b'),hd=b.querySelector('.ba-h');
   const set=()=>{bef.style.clipPath=`inset(0 ${100-inp.value}% 0 0)`;hd.style.left=inp.value+'%'};
